@@ -1,0 +1,324 @@
+Flex has many useful functions to help you manipulate and tidy up your data output in many ways, and can also be used in various combinations.
+
+The below functions are available under each defined api:
+* [start_key](#start_key) Start processing data at a different point in your payload
+* [cache](#cache) Reuse output from something previously run eg. a command or url
+* [store_lookups](#store_lookups) Store some values to be used as a lookup in a subsequent request
+* [strip_keys](#strip_keys) Strip keys from a payload
+* [lazy_flatten](#lazy_flatten) Lazy flatten a payload
+* [sample_keys](#sample_keys) Create samples out of nested objects
+* [replace_keys](#replace_keys) Replace entire keys or parts of a key using regex
+* [rename_keys](#rename_keys) Rename keys using a contains match
+* [remove_keys](#remove_keys) Remove keys entirely
+* [keep_keys](#keep_keys) Remove all keys and keep particular keys
+* [to_lower](#to_lower) Converts the key to all lower case
+* [snake_to_camel](#snake_to_camel) Converts snake_case to camelCase, eg. super_hero -> superHero
+* [perc_to_decimal](#perc_to_decimal) Converts percentages to decimals
+* [sub_parse](#sub_parse) Sub parse a nested value
+* [metric_parser](#metric_parser) For setting metrics to be RATEs or DELTAs
+
+```
+---
+name: myFlexIntegration
+apis: 
+  - event_type: alertSample
+    url: https://someapi.com/stats
+    | <- here!
+    start_key: # <- example 
+```
+
+#### start_key
+Can be used to process data from a different point in your payload.
+
+eg. 
+```
+you could start processing the below payload from leaderInfo
+start_key:
+ - leaderInfo
+
+or
+
+start processing the payload from a further nested point
+start_key:
+ - leaderInfo
+ - abc
+
+{
+    "id": "eca0338f4ea31566",
+    "leaderInfo": {
+        "leader": "8a69d5f6b7814500",
+        "startTime": "2014-10-24T13:15:51.186620747-07:00",
+        "uptime": "10m59.322358947s",
+        "abc":{
+            "def":123,
+            "hij":234
+        }
+    },
+    "name": "node3"
+}
+```
+
+#### cache
+
+Allows you to reuse the output from a previously run command or http response by the name or url used.
+
+```
+name: elasticsearchFlex
+global:
+    base_url: http://localhost:9200/
+    # user: elastic
+    # pass: elastic
+    headers:
+      accept: application/json
+apis: 
+  ### here we are calling the _stats endpoint, but splitting the stats sample to several samples to avoid overloading a single sample
+  ### since Flex has inbuilt caching we can retrieve URL data previously fetched and split the sample out
+  - event_type: elasticsearchTotalSample
+    url: _stats
+    start_key:
+      - _all
+      - total
+  - event_type: elasticsearchPrimarySample
+    cache: _stats ### we can use previously cached calls saved in memory
+    start_key:
+      - _all
+      - total
+```
+
+#### store_lookups
+
+You can have a situation, where a previous API call made, may have attributes you would like to use in a subsequent call elsewhere. Flex allows you to store these attributes, and use them in a subsequent call or command.
+
+```
+- event_type: rabbitVHostSample
+    url: api/vhosts
+    snake_to_camel: true
+    store_lookups: ### we store all vhost "name" attributes found into the lookupStore to be used later
+      vhosts: name 
+  - event_type: rabbitAliveTestSample         ### as we use the special lookup key, we fetch the vhosts found, and execute the next request(s)
+    url: api/aliveness-test/${lookup:vhosts}  ### if multiple vhosts were stored, this will issue multiple requests
+```
+
+#### strip_keys
+
+Strip keys can remove entire keys and objects from processing.
+
+```
+Remove the entire "incidents" object
+
+apis: 
+  - event_type: incidentSample
+    url: incidents
+    strip_keys:
+      - incidents
+
+Remove nested key(s) under the "incidents" object
+
+We remove the "transitions", and "pagedPolicies" objects/keys under the "incidents" object.
+apis: 
+  - event_type: incidentSample
+    url: incidents
+    strip_keys:
+      - incidents>transitions
+      - incidents>pagedPolicies
+```
+
+#### lazy_flatten
+
+Performs a lazy flatten. Uses no smarts to flatten a payload, eg. you could have an array of contact numbers, or some sort of dimensional data.
+
+```
+eg.
+
+receive:
+{ contacts:[ {name:batman,number:911}, {name:robin,number:000} ] }
+after lazy_flatten:
+contacts.0.name = batman
+contacts.0.number = 911
+contacts.1.name = robin
+contacts.1.number = 000
+
+apis: 
+  - event_type: incidentSample
+    url: incidents
+    lazy_flatten:
+      - numbers
+      - incidents>pagedUsers # we can also do it another level nested within
+      - incidents>pagedTeams
+```
+
+#### sample_keys
+
+You can receive payloads where they are not in an array, but in a larger object split by key.
+We can easily target a nested key and split them out into samples.
+
+eg.
+``` 
+receive:
+{
+    "followers": {
+        "6e3bd23ae5f1eae0": {
+            "counts": {
+                "fail": 0,
+                "success": 745
+            },
+            "latency": {
+                "average": 0.017039507382550306,
+                "current": 0.000138,
+                "maximum": 1.007649,
+                "minimum": 0,
+                "standardDeviation": 0.05289178277920594
+            }
+        },
+        "a8266ecf031671f3": {
+            "counts": {
+                "fail": 0,
+                "success": 735
+            },
+            "latency": {
+                "average": 0.012124141496598642,
+                "current": 0.000559,
+                "maximum": 0.791547,
+                "minimum": 0,
+                "standardDeviation": 0.04187900156583733
+            }
+        }
+    },
+    "leader": "924e2e83e93f2560"
+}
+
+config:
+name: etcdFlex
+global:
+    base_url: http://127.0.0.1:2379/v2/
+    headers:
+      accept: application/json
+apis: 
+  - event_type: etcdLeaderSample
+    url: stats/leader
+    sample_keys:
+      followerSample: followers>follower.id # there are objects within objects distinguished by key, we can create samples like so
+```
+
+#### replace_keys
+
+Uses regex to find keys to replace. 
+
+```
+replace the "os" key in the payload, to "operatingSystem"
+apis: 
+  - name: redis
+    commands: 
+      - run: (printf "info\r\n"; sleep 1) | nc -q0 127.0.0.1 6379 # or even ### run: "redis-cli -h 127.0.0.1 -p 6379 info" ### (depends on redis-cli)
+        split_by: ":"
+    replace_keys:
+      os: operatingSystem # replaces os > operatingSystem
+```
+
+#### rename_keys
+
+Renames any part of a key using regex to match, with supplied text.
+eg. you could rename "superhero" to "hero" by
+ - renaming, super to nothing "" , or 
+ - rename superhero to "hero"
+
+```
+example:
+  - event_type: elasticsearchNodeSample
+    url: _nodes/stats
+    sample_keys:
+      nodes: nodes>node.id # there are objects within objects distinguished by key, we can create samples like so
+    rename_keys: # <- here
+      _nodes: parentNodes # rename nodes to parentNodes
+```
+
+#### remove_keys
+
+Uses regex to remove any key(s) (attributes) from your data.
+
+```
+apis: 
+  - name: redis
+    commands: 
+      - run: (printf "info\r\n"; sleep 1) | nc -q0 127.0.0.1 6379 # or even ### run: "redis-cli -h 127.0.0.1 -p 6379 info" ### (depends on redis-cli)
+        split_by: ":"
+    remove_keys: # remove any keys that contain any of the following strings
+      - human # <- here
+```
+
+#### keep_keys
+
+Delete all other keys, and keep only the ones you define using regex.
+
+```
+apis: 
+  - name: tomcatThreads
+    event_type: tomcatThreadSample
+    ### note "keep_keys" will do the inverse, if you want all metrics remove the keep keys blocks completely
+    ### otherwise tailor specific keys you would like to keep, this uses regex for filtering
+    ### this is useful for keeping key metrics
+    keep_keys: ###
+      - bean
+      - maxThreads
+      - connectionCount
+```
+
+#### sub_parse
+Splits nested values out from one line 
+eg. db0:keys=1,expires=0,avg_ttl=0
+to db0.keys = 1, db0.expires = 0, db0.avg_ttl = 0
+```
+apis: 
+  - name: redis
+    commands: 
+      - run: (printf "info\r\n"; sleep 1) | nc -q0 127.0.0.1 6379 # remove -q0 if testing on mac
+        split_by: ":"
+    sub_parse:
+      - type: prefix
+        key: db
+        split_by:
+          - ","
+          - "="
+```
+
+#### metric_parser
+
+Setting rates and deltas can be performed by the metric_parser. 
+
+By default it expects an exact match to avoid any conflicts, however if auto_set is set to true, matching is performed using regex. (may change to default to regex)
+
+Flex will automatically attempt to set a namespace as required for your attributes, else you can namespace based on existing attributes or a custom attributes.
+
+eg. see metric_parser options further below
+set either RATE or DELTA
+
+```
+name: redisFlex
+apis: 
+  - name: redis
+    commands: 
+      - run: (printf "info\r\n"; sleep 1) | nc 127.0.0.1 6379 # or even ### run: "redis-cli -h 127.0.0.1 -p 6379 info" ### (depends on redis-cli)
+        split_by: ":"
+    remove_keys: # remove any keys that contain any of the following strings
+      - human
+    snake_to_camel: true 
+    perc_to_decimal: true
+    sub_parse:
+      - type: prefix
+        key: db
+        split_by:
+          - ","
+          - "="
+    custom_attributes:
+      myCustomAttr: theValue
+    metric_parser:
+      metrics:
+        totalNetInputBytes: RATE
+        rate$: RATE
+      namespace: # you can create a namespace with a custom attribute, or chain together existing attributes, else it will default 
+        # custom_attr: "mySpecialRedisServer" 
+        existing_attr:
+          - redisVersion
+          - tcpPort
+      auto_set: true ### switches metric parser to use regex rather then direct match
+```
