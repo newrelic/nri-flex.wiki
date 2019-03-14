@@ -1,7 +1,7 @@
 Flex configurations are all defined by a yaml file.
-The easiest way to kick start learning is to check the existing configs under /examples.
+The easiest way to kick start learning is to check the existing configs under [/examples](https://github.com/Kav91/nri-flex/tree/master/examples).
 
-As this is a typical yaml file, wherever defining an array of multiples is possible is most definitely useable. This allows you to easily run multiple apis, commands, or database / jmx queries etc. You can even do a mix of all of those things in a single config file.
+As this is a typical yaml file, wherever defining an array of multiples is possible is most definitely useable. This allows you to easily run multiple apis, commands, prometheus exporters, or database / jmx queries etc. You can even do a mix of all of those things in a single config file.
 
 Viewing the internal/load/load.go file, can be a useful reference to some, to see all the available config options which have inline comments.
 
