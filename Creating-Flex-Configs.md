@@ -129,6 +129,7 @@ apis:
 ### JMX Queries
 
 Flex is able to utilise [nrjmx](https://github.com/newrelic/nrjmx) to run any JMX queries you need.
+A copy of the nrjmx jar file is kept [here](https://github.com/newrelic/nri-flex/tree/master/nrjmx)
 
 #### JMX options available are:
 ```
