@@ -18,6 +18,7 @@ Viewing the internal/load/load.go file, can be a useful reference to some, to se
 #### [Metric Parser for Rate & Delta Support](https://github.com/Kav91/nri-flex/wiki/Functions#metric_parser)
 #### [Global Config](#global-config-that-is-passed-down)
 #### [Setting Custom Attributes](#custom-attributes)
+#### Environment variables can be used throughout any Flex config files by simply using a double dollar sign eg. $$MY_ENVIRONMENT_VAR.
 
 ***
 
