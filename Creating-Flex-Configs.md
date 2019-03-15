@@ -1,5 +1,5 @@
 Flex configurations are all defined by a yaml file.
-The easiest way to kick start learning is to check the existing configs under [/examples](https://github.com/newrelic/nri-flex-concept/tree/master/examples).
+The easiest way to kick start learning is to check the existing configs under [/examples](https://github.com/newrelic/nri-flex/tree/master/examples).
 
 As this is a typical yaml file, wherever defining an array of multiples is possible is most definitely useable. This allows you to easily run multiple apis, commands, prometheus exporters, or database / jmx queries etc. You can even do a mix of all of those things in a single config file.
 
@@ -10,12 +10,12 @@ Viewing the internal/load/load.go file, can be a useful reference to some, to se
 - [http](#http)
 - [database queries](#database-queries)
 - [jmx queries](#jmx-queries)
-- [using prometheus exporters](https://github.com/newrelic/nri-flex-concept/wiki/Prometheus-Integrations-(Exporters))
+- [using prometheus exporters](https://github.com/newrelic/nri-flex/wiki/Prometheus-Integrations-(Exporters))
 
 ### Further Configuration
 
-#### [Available functions to manipulate and tidy up your output](https://github.com/newrelic/nri-flex-concept/wiki/Functions)
-#### [Metric Parser for Rate & Delta Support](https://github.com/newrelic/nri-flex-concept/wiki/Functions#metric_parser)
+#### [Available functions to manipulate and tidy up your output](https://github.com/newrelic/nri-flex/wiki/Functions)
+#### [Metric Parser for Rate & Delta Support](https://github.com/newrelic/nri-flex/wiki/Functions#metric_parser)
 #### [Global Config](#global-config-that-is-passed-down)
 #### [Setting Custom Attributes](#custom-attributes)
 #### Environment variables can be used throughout any Flex config files by simply using a double dollar sign eg. $$MY_ENVIRONMENT_VAR.
@@ -130,7 +130,7 @@ apis:
 ### JMX Queries
 
 - Flex is able to utilise [nrjmx](https://github.com/newrelic/nrjmx) to run any JMX queries you need.
-- A copy of the nrjmx jar file is kept [here](https://github.com/newrelic/nri-flex-concept/tree/master/nrjmx)
+- A copy of the nrjmx jar file is kept [here](https://github.com/newrelic/nri-flex/tree/master/nrjmx)
 
 #### JMX options available are:
 ```
