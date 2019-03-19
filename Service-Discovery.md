@@ -25,6 +25,8 @@ Also note as an alternative in a Kubernetes environment, service environment var
 - For an example see "flexContainerDiscovery/redis.yml" 
 - Use ${auto:host} and ${auto:port} anywhere in your config, this will dynamically be substituted per container discovered
 - This makes it possible to have multiple containers re-use the same config with different ip/port configurations
+- You can also instead opt to apply the same environment variable(s) to the Flex container itself, this allows you to monitor other containers without modifying your existing environment
+- Flex uses the environment variables that are presented to the Docker Engine, if you have modified the discovery environment variable(s) after deployment for whatever reason, the Docker Engine will be unaware of these changes.
 
 #### Flex Discovery Configuration Parameters
 - tt=targetType - are we targetting an img = image or cname = containerName? (default "img")
@@ -32,6 +34,5 @@ Also note as an alternative in a Kubernetes environment, service environment var
 - tm=targetMode - contains, prefix or regex to match the target (default "contains")
 - c=config - which config file will we use to create the dynamic configs from eg. "redis" .yml (defaults to the "target value")
 - p=port - force set a chosen target port
-- r=reverse - if set eg. reverse=true on nri-flex itself, it will perform a reverse lookup to match against containers (this means you don't have to set labels on individal containers)
 - ip=ipMode - default private can be set to public
 - If config is nil, use the target (t), as the yaml file to look up, eg. if target (t) = redis, lookup the config (c) redis.yml if config not set
