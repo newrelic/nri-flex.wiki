@@ -26,6 +26,7 @@ Also note as an alternative in a Kubernetes environment, service environment var
 - Use ${auto:host} and ${auto:port} anywhere in your config, this will dynamically be substituted per container discovered
 - This makes it possible to have multiple containers re-use the same config with different ip/port configurations
 - You can also instead opt to apply the same environment variable(s) to the Flex container itself, this allows you to monitor other containers without modifying your existing environment
+- If you have configs that overlap between something set on a container, and something set on the Flex container itself, the Flex container will take precedence.
 - Flex uses the environment variables that are presented to the Docker Engine, if you have modified the discovery environment variable(s) after deployment for whatever reason, the Docker Engine will be unaware of these changes.
 
 #### Flex Discovery Configuration Parameters
