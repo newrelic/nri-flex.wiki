@@ -16,6 +16,8 @@ The below functions are available under each defined api:
 * [perc_to_decimal](#perc_to_decimal) Converts percentages to decimals
 * [sub_parse](#sub_parse) Sub parse a nested value
 * [metric_parser](#metric_parser) For setting metrics to be RATEs or DELTAs
+* [value_parser](#value_parser) Use regex to find a key, and use regex again to pluck a value
+* [pluck_numbers](#pluck_numbers) Pluck all numbers out, if not found leave value as is
 
 ```
 ---
@@ -321,4 +323,37 @@ apis:
           - redisVersion
           - tcpPort
       auto_set: true ### switches metric parser to use regex rather then direct match
+```
+
+#### value_parser
+Find keys using regex, and again use regex to pluck the first found value out
+
+eg. find "time" and pluck the first found integer out.
+```
+name: squidFlex
+apis: 
+  - name: squidMgrUtilization
+    commands: 
+      - run: squidclient -v mgr:utilization
+        split_by: " = "
+        line_limit: 88 # stop processing at this line as we only care about last 5 minute metrics
+    pluck_numbers: true # find any numbers within a string and pluck them out
+    value_parser:
+      time: "[0-9]+" # use regex to find any time values, and pluck the first found integer out with the value_parser
+```
+
+#### pluck_numbers
+Any values that contain numbers, are automatically plucked out. If no number found, the value is left as is.
+
+```
+name: squidFlex
+apis: 
+  - name: squidMgrUtilization
+    commands: 
+      - run: squidclient -v mgr:utilization
+        split_by: " = "
+        line_limit: 88 # stop processing at this line as we only care about last 5 minute metrics
+    pluck_numbers: true # find any numbers within a string and pluck them out
+    value_parser:
+      time: "[0-9]+" # use regex to find any time values, and pluck the first found integer out with the value_parser
 ```
