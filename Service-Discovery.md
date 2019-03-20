@@ -23,14 +23,14 @@ Also note as an alternative in a Kubernetes environment, service environment var
 - You could have varying configs on one container as well like flexDiscoveryRedis1, flexDiscoveryZookeeper etc.
 - Flex Container Discovery Configs are placed within "flexContainerDiscovery/" directory 
 - For an example see "flexContainerDiscovery/redis.yml" 
-- Use ${auto:host} and ${auto:port} anywhere in your config, this will dynamically be substituted per container discovered
+- Use `${auto:host}` and `${auto:port}` anywhere in your config, this will dynamically be substituted per container discovered
 - This makes it possible to have multiple containers re-use the same config with different ip/port configurations
 - You can also instead opt to apply the same environment variable(s) to the Flex container itself, this allows you to monitor other containers without modifying your existing environment
 - If you have configs that overlap between something set on a container, and something set on the Flex container itself, the Flex container will take precedence.
 - Flex uses the environment variables that are presented to the Docker Engine, if you have modified the discovery environment variable(s) after deployment for whatever reason, the Docker Engine will be unaware of these changes.
 
 #### Flex Discovery Configuration Parameters
-- tt=targetType - are we targetting an img = image or cname = containerName? (default "img")
+- tt=targetType - are we targeting an img = image or cname = containerName? (default "img")
 - t=target - the keyword to target based on the targetType eg. "redis"
 - tm=targetMode - contains, prefix or regex to match the target (default "contains")
 - c=config - which config file will we use to create the dynamic configs from eg. "redis" .yml (defaults to the "target value")
