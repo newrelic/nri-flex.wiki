@@ -47,10 +47,13 @@ apis:
 "set_header"        // manually set header column names (used when split is is set to horizontal)
 "group_by"          // group by character
 "regex"             // process SplitBy as regex (true/false)
+"line_limit"        // stop processing at this line number
 "row_header"        // start the row header at a different line (integer, used when split is horizontal)
 "row_start"         // start creating samples from this line number, to be used with SplitBy
 "ignore_output"     // ignore command output - useful chaining commands together
-"custom_attributes"  // set additional custom attributes
+"custom_attributes" // set additional custom attributes
+"line_limit"        // stop processing at this line number
+
 ```
 See the redis example for a typical split, and look at the "df" command example for a horizontal split by example.
 
