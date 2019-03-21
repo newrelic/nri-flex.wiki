@@ -7,45 +7,24 @@
 - To quickly find out what metrics may need to be in their own samples or merged into the main sample, set -force_log and view the /metrics endpoint you are targetting
 
 ```
-# Redis Example
----
-name: prometheusRedisFlex
-apis: 
-  - name: prometheusRedis
-    url: http://localhost:9121/metrics
-    prometheus: 
-      enable: true
-      flattened_event: "prometheusRedisSample" # name of the event_type when metrics are flattened into a single sample
-      # histogram: true # create separate histogram samples (default: false)
-      # summary: true # create separate summary samples (default: false)
-      # unflatten: true ### <- every prometheus metric will be unflattened into their own sample, other functions will not be available
-      ############           use with caution as this can create a large amount samples
-      ############           it is useful for testing to see the output of metrics you are getting as well
-      key_merge: [cmd] # the same metric may exist multiple times, for different things, if we want to flatten them out we can use this parameter
-      ############        eg. "redis_commands_duration_seconds_total" Metric exists for multiple commands, there is a "cmd" attribute on each metric to distinguish each command
-      ############        so we add "cmd" to the array to flatten it like this eg. "redis_commands_duration_seconds_total.info" = 132 ("info was the command in this case")
-      ###########        db could also be added here, so you could just add to the array eg. key_merge: [cmd,db]
-      sample_keys:
-        prometheusRedisDbSample: db # multiple metrics may exist where they correspond to the same thing like metrics of each particular database
-      ############                     eg. redis_db_keys_expiring and redis_db_keys, both have a "db" key to distinguish each database
-      ############                     this will let us roll up all the metrics that contain the "db" key into a "prometheusRedisDbSample"
-      ############                     we could also use cmd here, if we wanted them in separate samples add for eg. prometheusRedisCmdSample: cmd
-    custom_attributes: # apply any custom attributes as you require
-      serverName: mySuperServer
-    #snake_to_camel: true
+# This is a configuration example explaining all the possible options on setting up prometheus exporter metrics to be ingested
 
-```
-```
-# Etcd Example
 ---
-name: prometheusEtcdFlex
+name: redisFlex # https://github.com/oliver006/redis_exporter
 apis: 
-  - name: prometheusEtcd
-    url: http://localhost:2379/metrics
+  - name: redis
+    url: http://localhost:9121/metrics 
     prometheus: 
       enable: true
-      flattened_event: "prometheusEtcdSample"
-      key_merge: [action]
-      sample_keys:
-        prometheusEtcdServiceSample: grpc_service
+      # flattened_event: "redisSample" 
+      ## override the flattened event type used, as the api name is "redis" the event type created will be redisSample
+      # histogram: true  ## default false - enable histogram metrics, as the api name is "redis" the event type created will be redisHistogramSample
+      # histogram_event: nginxMyCustomHistogramEvent ## override the auto event type for histogram metrics
+      # summary: true ## default false - enable summary metrics, as the api name is "redis" the event type created will be redisSummarySample
+      # summary_event: nginxMyCustomHistogramEvent ## override the auto event type for summary metrics
+      # go_metrics: false ## default false - the exporters internal go metrics
+      # unflatten: true ## use with caution as it can generate a lot of events, this will generate an event per prometheus metric
+    # sample_filter:
+      # - .*: GAUGE ## remove all gauge metrics
+      # - .*: COUNTER ## remove all counter metrics
 ```
