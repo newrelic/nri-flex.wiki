@@ -4,6 +4,7 @@ The below functions are available under each defined api:
 * [start_key](#start_key) Start processing data at a different point in your payload
 * [cache](#cache) Reuse output from something previously run eg. a command or url
 * [store_lookups](#store_lookups) Store some values to be used as a lookup in a subsequent request
+* [store_variables](#store_variables) Store variables to reuse in any subsequent url, cmd, jmx query etc.
 * [strip_keys](#strip_keys) Strip keys from a payload
 * [lazy_flatten](#lazy_flatten) Lazy flatten a payload
 * [sample_keys](#sample_keys) Create samples out of nested objects
@@ -356,4 +357,19 @@ apis:
     pluck_numbers: true # find any numbers within a string and pluck them out
     value_parser:
       time: "[0-9]+" # use regex to find any time values, and pluck the first found integer out with the value_parser
+```
+
+#### store_variables
+Store variables from any execution point, and reuse in any subsequent url, command, query etc.
+
+```
+---
+name: dummyFlex
+apis: 
+  - name: todo
+    url: https://jsonplaceholder.typicode.com/todos/2
+    store_variables:
+      storedId: userId ### store the userId from this response into storedId
+  - name: user
+    url: https://jsonplaceholder.typicode.com/users/${var:storedId}  ### query the user route with the previously stored userId which is storedId
 ```
