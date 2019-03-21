@@ -16,8 +16,7 @@ apis:
     url: http://localhost:9121/metrics 
     prometheus: 
       enable: true
-      # flattened_event: "redisSample" 
-      ## override the flattened event type used, as the api name is "redis" the event type created will be redisSample
+      # flattened_event: "redisCustomSample" ## as the api name is "redis" the default event type created will be redisSample to override the flattened event type use this parameter 
       # histogram: true  ## default false - enable histogram metrics, as the api name is "redis" the event type created will be redisHistogramSample
       # histogram_event: nginxMyCustomHistogramEvent ## override the auto event type for histogram metrics
       # summary: true ## default false - enable summary metrics, as the api name is "redis" the event type created will be redisSummarySample
