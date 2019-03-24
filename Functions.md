@@ -9,6 +9,7 @@ The below functions are available under each defined api:
 * [lazy_flatten](#lazy_flatten) Lazy flatten a payload
 * [sample_keys](#sample_keys) Create samples out of nested objects
 * [replace_keys](#replace_keys) Replace entire keys or parts of a key using regex
+* [rename_samples](#rename_samples) Using regex to find a key, rename the sample if found
 * [rename_keys](#rename_keys) Rename keys using a contains match
 * [remove_keys](#remove_keys) Remove keys entirely
 * [keep_keys](#keep_keys) Remove all keys and keep particular keys
@@ -216,6 +217,24 @@ apis:
         split_by: ":"
     replace_keys:
       os: operatingSystem # replaces os > operatingSystem
+```
+
+#### rename_samples
+
+Using regex to find a key if found, rename to have a different sample name.
+As below eg. if "db" key is found, rename to redisDbSample, if "cmd" is found, rename to redisCmdSample
+
+```
+---
+name: redis
+apis: 
+  - name: redis
+    url: http://127.0.0.1:8887/metrics
+    prometheus: 
+      enable: true
+    rename_samples:
+      db: redisDbSample
+      cmd: redisCmdSample
 ```
 
 #### rename_keys
