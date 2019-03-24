@@ -221,8 +221,7 @@ apis:
 
 #### rename_samples
 
-Using regex to find a key if found, rename to have a different sample name.
-As below eg. if "db" key is found, rename to redisDbSample, if "cmd" is found, rename to redisCmdSample
+Using regex to find a key, if found rename to have a different sample name. As below eg. if "db" key is found, rename to redisDbSample, if "cmd" is found, rename to redisCmdSample.
 
 ```
 ---
