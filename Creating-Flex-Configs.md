@@ -63,6 +63,7 @@ See the redis example for a typical split, and look at the "df" command example 
 ### HTTP
 
 Simple example, we can easily set multiple urls, or endpoints, and use the global setting to set the base url. Alternatively you could just have full urls defined for each.
+Supports GET, POST & PUT methods.
 
 ```
 ---
@@ -87,6 +88,18 @@ apis:
     pass: myPass
   - event_type: httpSample
     url: todos/2
+```
+
+POST / PUT
+```
+---
+name: httpPostExample 
+apis: 
+  - name: httpPost
+    url: https://jsonplaceholder.typicode.com/posts
+    method: POST
+    payload: > 
+      {"title": "foo","body": "bar","userId": 1}
 ```
 
 
