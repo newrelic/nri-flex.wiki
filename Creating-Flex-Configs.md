@@ -90,6 +90,8 @@ apis:
     url: todos/2
 ```
 
+
+
 POST / PUT
 ```
 ---
@@ -102,6 +104,29 @@ apis:
       {"title": "foo","body": "bar","userId": 1}
 ```
 
+TLS Config
+
+```
+---
+name: httpExample
+global: ### can set global parameters or nested beneath each API set under apis, nested will override the global setting for that api endpoint, 
+        ### useful for different auth mechanisms per endpoint
+    base_url: https://jsonplaceholder.typicode.com/ ### if used, the URLs built under apis will be, base_url (from global) + url (from API)
+    tls_config: # all subsequent calls will inherit this unless overriden
+      insecure_skip_verify: true 
+      # min_version: 0
+      # max_version: 0
+apis: 
+  - event_type: httpSample
+    url: todos/1
+    custom_attributes:
+      nestedCustAttr: nestedCustVal # nested custom attributes specific to each api
+    tls_config:
+      enable: true # <- this flag required if overriding global
+      insecure_skip_verify: true
+      # min_version: 0
+      # max_version: 0
+```
 
 ***
 
