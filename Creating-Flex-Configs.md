@@ -52,7 +52,8 @@ apis:
 "row_start"         // start creating samples from this line number, to be used with SplitBy
 "ignore_output"     // ignore command output - useful chaining commands together
 "custom_attributes" // set additional custom attributes
-"line_limit"        // stop processing at this line number
+"line_end"          // stop processing at this line number
+"timeout"           // when to timeout command in milliseconds (default 10s)
 
 ```
 See the redis example for a typical split, and look at the "df" command example for a horizontal split by example.
@@ -75,6 +76,10 @@ global: ### can set global parameters or nested beneath each API set under apis,
       myHeader: myValue
     user: hi
     pass: bye
+    tls_config: # can be set globally to apply to all calls beneath
+      insecure_skip_verify: true
+      # min_version: 0
+      # max_version: 0
 custom_attributes: # applies to all apis
   myCustAttr: myCustVal
 apis: 
@@ -88,9 +93,13 @@ apis:
     pass: myPass
   - event_type: httpSample
     url: todos/2
+    tls_config:
+      enable: true # enable needs to be used if wanting to use the nested option
+      insecure_skip_verify: true
+      # min_version: 0
+      # max_version: 0
+
 ```
-
-
 
 POST / PUT
 ```
