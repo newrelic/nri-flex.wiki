@@ -20,6 +20,8 @@ The below functions are available under each defined api:
 * [metric_parser](#metric_parser) For setting metrics to be RATEs or DELTAs
 * [value_parser](#value_parser) Use regex to find a key, and use regex again to pluck a value
 * [pluck_numbers](#pluck_numbers) Pluck all numbers out, if not found leave value as is
+* [math](#math) Perform math operations with or without the current data set
+* [timestamp](#timestamp) Apply timestamps anywhere in configs, and add or subtract to timestamps as well
 
 ```
 ---
@@ -391,3 +393,35 @@ apis:
   - name: user
     url: https://jsonplaceholder.typicode.com/users/${var:storedId}  ### query the user route with the previously stored userId which is storedId
 ```
+#### math
+
+Perform math operations with or without current data set.
+[See full example here](https://github.com/newrelic/nri-flex/blob/master/examples/flexConfigs/ping-url.yml)
+
+```
+name: nginxFlex
+apis:
+  - name: nginxStub
+    url: http://127.0.0.1/nginx_status
+    rename_keys:
+      "Active connections": "net.connectionsActive"
+    pluck_numbers: true
+    math: ### <- here, the key will become the new metric key, the attributes wrapped in ${attribute} can be from any existing attributes, or you can use your own numbers too
+      net.connectionsDroppedPerSecond: ${net.connectionsAcceptedPerSecond} - ${net.handledPerSecond}
+..........
+```
+
+#### timestamp
+
+Apply timestamps anywhere in your config, and subtract or add to them.
+eg. apply the below anywhere in your config.
+```
+"${timestamp:ms}" current timestamp in milliseconds
+"${timestamp:ms-5000}" subtract 5000 from current timestamp in milliseconds
+"${timestamp:ms+10000}" add 10000 to current timestamp in milliseconds
+
+```
+Supports:
+* "ms" - milliseconds
+* "s" - seconds
+* "ns" - nanoseconds
