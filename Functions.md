@@ -91,6 +91,36 @@ apis:
       - total
 ```
 
+With commands
+```
+---
+name: commandCache
+apis: 
+  - name: getHost
+    commands: 
+      - run: echo "zHost:$(hostname)"
+        split_by: ":"
+  - name: abc
+    cache: getHost
+```
+
+From URL output, to commands
+
+```
+### see the full example in the repo: examples/flexConfigs/nginx-opensource-stub-example.yml
+
+name: nginxFlex
+apis:
+  - name: nginxStub
+    url: http://127.0.0.1/nginx_status
+  - name: nginx
+    merge: NginxSample
+    commands:
+      - cache: http://127.0.0.1/nginx_status
+        split_by: ": "
+        line_end: 1
+```
+
 #### store_lookups
 
 You can have a situation, where a previous API call made, may have attributes you would like to use in a subsequent call elsewhere. Flex allows you to store these attributes, and use them in a subsequent call or command.
