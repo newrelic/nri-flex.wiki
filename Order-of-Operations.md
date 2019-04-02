@@ -10,7 +10,10 @@ Flex Order of Operations - FOOO 🤣
 - ToLower Case
 - Convert Space
 - snake_case to camelCase
-- Replace Keys // uses regex to find keys to replace
-- Rename Key // contains replace
+- Value Parser
+- Pluck numbers
+- Sub parse
+- Value Transformer
+- Rename Key // uses regex to find keys to replace
 - Store Lookups
 - Keep Keys // keeps only keys you want to keep, and removes the rest
