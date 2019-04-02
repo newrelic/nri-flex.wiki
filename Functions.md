@@ -19,6 +19,7 @@ The below functions are available under each defined api:
 * [sub_parse](#sub_parse) Sub parse a nested value
 * [metric_parser](#metric_parser) For setting metrics to be RATEs or DELTAs
 * [value_parser](#value_parser) Use regex to find a key, and use regex again to pluck a value
+* [value_transformer](#value_transformer) Use regex to find a key, and then transform the value
 * [pluck_numbers](#pluck_numbers) Pluck all numbers out, if not found leave value as is
 * [math](#math) Perform math operations with or without the current data set
 * [timestamp](#timestamp) Apply timestamps anywhere in configs, and add or subtract to timestamps as well
@@ -391,6 +392,22 @@ apis:
     pluck_numbers: true # find any numbers within a string and pluck them out
     value_parser:
       time: "[0-9]+" # use regex to find any time values, and pluck the first found integer out with the value_parser
+```
+
+#### value_transformer
+eg. Transform the value of a key, called "key" where the value is "world" to "hello-world"
+
+key: world -> key: hello-world
+
+```
+---
+name: dummy
+apis: 
+  - event_type: myEventSample
+    url: http://127.0.0.1:8887/test
+    value_transformer:
+      key: hello-${value} 
+## value is already world, so we can substitute it back in, which would now equal "key": "hello-world"
 ```
 
 #### pluck_numbers
