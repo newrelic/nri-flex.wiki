@@ -24,6 +24,7 @@ The below functions are available under each defined api:
 * [math](#math) Perform math operations with or without the current data set
 * [timestamp](#timestamp) Apply timestamps anywhere in configs, and add or subtract to timestamps as well
 * [split_objects](#split_objects) Split an object that has nested objects
+* [lookup_file](#lookup_file) Supply a json file containing an array of objects, to dynamically substitute into config(s)
 
 ```
 ---
@@ -581,3 +582,44 @@ Output:
 }
 ```
 
+#### lookup_file
+
+Supply a json file containing an array of objects, to dynamically substitute into config(s)
+This will generate a separate config file dynamically for each object within the array, and substitute the variables in with the below helper substitutions.
+
+eg. ${lf:addr} expects there to be an "addr" attribute in the object
+
+config example:
+```
+name: portTestWithLookup
+lookup_file: testLookup.json ### location of lookup file
+apis: 
+  - name: portTest
+    timeout: 1000 ### default 1000 ms increase if you'd like
+    commands:
+      - dial: ${lf:addr}
+    custom_attributes: ### add some additional attributes if you'd like
+      name: ${lf:name}
+      abc: ${lf:abc}
+```
+
+testLookup.json could be for eg.
+```
+ [
+     {
+         "name":"google.com",
+         "addr":"google.com:80",
+         "abc":"def"
+     },
+     {
+         "name":"yahoo",
+         "addr":"yahoo.com:80",
+         "abc":"zyx"
+     },
+     {
+         "name":"redis",
+         "addr":"localhost:6379",
+         "abc":"efg"
+     }
+ ]
+```
