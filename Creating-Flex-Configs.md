@@ -7,6 +7,7 @@ Viewing the internal/load/load.go file, can be a useful reference to some, to se
 
 ### Options
 - [commands](#commands)
+- [net dial](#net-dial) Can be used for port testing or sending messages and processing the response
 - [http](#http)
 - [database queries](#database-queries)
 - [jmx queries](#jmx-queries)
@@ -54,11 +55,39 @@ apis:
 "custom_attributes" // set additional custom attributes
 "line_end"          // stop processing at this line number
 "timeout"           // when to timeout command in milliseconds (default 10s)
+"dial"              // address to dial
+"network"           // network to use (default tcp) (currently only used for dial)
 
 ```
 See the redis example for a typical split, and look at the "df" command example for a horizontal split by example.
 
 ***
+
+### Net Dial
+
+Dial is a parameter used under commands.
+
+port test eg.
+```
+name: portTestFlex
+apis: 
+  - timeout: 1000 ### default 1000 ms increase if you'd like
+    commands:
+    - dial: "google.com:80"
+```
+
+sending a message and processing the output eg.
+```
+---
+name: redisFlex
+apis: 
+  - name: redis
+    commands: 
+      - dial: 127.0.0.1:6379
+        run: "info\r\n"
+        split_by: ":"
+```
+
 
 
 ### HTTP
