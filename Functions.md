@@ -23,6 +23,7 @@ The below functions are available under each defined api:
 * [pluck_numbers](#pluck_numbers) Pluck all numbers out, if not found leave value as is
 * [math](#math) Perform math operations with or without the current data set
 * [timestamp](#timestamp) Apply timestamps anywhere in configs, and add or subtract to timestamps as well
+* [split_objects](#split_objects) Split an object that has nested objects
 
 ```
 ---
@@ -472,3 +473,111 @@ Supports:
 * "ms" - milliseconds
 * "s" - seconds
 * "ns" - nanoseconds
+
+#### split_objects
+
+Split an object that has nested objects.
+eg. You receive a payload that looks like below
+```
+{
+    "hg.nginx.org": {
+        "processing": 0,
+        "requests": 204,
+        "responses": {
+            "1xx": 0,
+            "2xx": 191,
+            "3xx": 12,
+            "4xx": 1,
+            "5xx": 0,
+            "total": 204
+        },
+        "discarded": 0,
+        "received": 45310,
+        "sent": 2913986
+    },
+    "trac.nginx.org": {
+        "processing": 0,
+        "requests": 278,
+        "responses": {
+            "1xx": 0,
+            "2xx": 185,
+            "3xx": 84,
+            "4xx": 2,
+            "5xx": 6,
+            "total": 277
+        },
+        "discarded": 1,
+        "received": 65422,
+        "sent": 2825682
+    }
+}
+```
+The following config can split these neatly for you.
+
+```
+name: splitObjectExample
+apis:
+  - event_type: NginxEndpointSample
+    url: http://demo.nginx.com/api/3/http/server_zones
+    split_objects: true
+```
+
+Output:
+
+```
+{
+  "name": "com.newrelic.nri-flex",
+  "protocol_version": "2",
+  "integration_version": "0.6.0-pre",
+  "data": [
+    {
+      "metrics": [
+        {
+          "discarded": 0,
+          "event_type": "NginxEndpointSample",
+          "integration_name": "com.newrelic.nri-flex",
+          "integration_version": "0.6.0-pre",
+          "processing": 0,
+          "received": 54808,
+          "requests": 250,
+          "responses.1xx": 0,
+          "responses.2xx": 236,
+          "responses.3xx": 13,
+          "responses.4xx": 1,
+          "responses.5xx": 0,
+          "responses.total": 250,
+          "sent": 3357038,
+          "split.id": "hg.nginx.org"
+        },
+        {
+          "discarded": 1,
+          "event_type": "NginxEndpointSample",
+          "integration_name": "com.newrelic.nri-flex",
+          "integration_version": "0.6.0-pre",
+          "processing": 0,
+          "received": 71475,
+          "requests": 324,
+          "responses.1xx": 0,
+          "responses.2xx": 213,
+          "responses.3xx": 99,
+          "responses.4xx": 2,
+          "responses.5xx": 9,
+          "responses.total": 323,
+          "sent": 3292360,
+          "split.id": "trac.nginx.org"
+        },
+        {
+          "event_type": "flexStatusSample",
+          "flex.ConfigsProcessed": 1,
+          "flex.EventCount": 2,
+          "flex.EventDropCount": 0,
+          "flex.NginxEndpointSample": 2
+        }
+      ],
+      "inventory": {},
+      "events": []
+    }
+  ]
+}
+```
+
