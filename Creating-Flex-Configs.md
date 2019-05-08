@@ -6,11 +6,11 @@ As this is a typical yaml file, wherever defining an array of multiples is possi
 Viewing the internal/load/load.go file, can be a useful reference to some, to see all the available config options which have inline comments.
 
 ### Options
-- [commands](#commands)
+- [commands](#commands) Run any standard commands
 - [net dial](#net-dial) Can be used for port testing or sending messages and processing the response
-- [http](#http)
+- [http](#http) General http requests
 - [database queries](#database-queries)
-- [jmx queries](#jmx-queries)
+- [jmx queries](#jmx-queries) Uses nrjmx to send JMX requests which will be processed after
 - [using prometheus exporters](https://github.com/newrelic/nri-flex/wiki/Prometheus-Integrations-(Exporters))
 
 ### Further Configuration
