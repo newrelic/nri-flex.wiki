@@ -154,6 +154,7 @@ global: ### can set global parameters or nested beneath each API set under apis,
     base_url: https://jsonplaceholder.typicode.com/ ### if used, the URLs built under apis will be, base_url (from global) + url (from API)
     tls_config: # all subsequent calls will inherit this unless overriden
       insecure_skip_verify: true 
+      # ca: "/path/to/ca/file.crt"
       # min_version: 0
       # max_version: 0
 apis: 
@@ -164,6 +165,7 @@ apis:
     tls_config:
       enable: true # <- this flag required if overriding global
       insecure_skip_verify: true
+      # ca: "/path/to/ca/file.crt"
       # min_version: 0
       # max_version: 0
 ```
