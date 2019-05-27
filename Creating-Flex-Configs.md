@@ -107,6 +107,7 @@ global: ### can set global parameters or nested beneath each API set under apis,
     pass: bye
     tls_config: # can be set globally to apply to all calls beneath
       insecure_skip_verify: true
+      # ca: "/path/to/ca/file.crt"
       # min_version: 0
       # max_version: 0
 custom_attributes: # applies to all apis
@@ -125,6 +126,7 @@ apis:
     tls_config:
       enable: true # enable needs to be used if wanting to use the nested option
       insecure_skip_verify: true
+      # ca: "/path/to/ca/file.crt"
       # min_version: 0
       # max_version: 0
 
