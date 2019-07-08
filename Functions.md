@@ -469,11 +469,30 @@ eg. apply the below anywhere in your config.
 "${timestamp:ms-5000}" subtract 5000 from current timestamp in milliseconds
 "${timestamp:ms+10000}" add 10000 to current timestamp in milliseconds
 
+"${timestamp:date}" - date in date format local timezone: 2006-01-02
+"${timestamp:datetime}" - datetime in date and time format local timezone : 2006-01-02T03:04
+"${timestamp:datetimetz}" - datetime in date and time format local timezone : 2006-01-02T15:04:05Z07:00
+"${timestamp:dateutc}" - date in date format utc timezone: 2006-01-02
+"${timestamp:datetimeutc}" - datetime in date and time format utc timezone: 2006-01-02T03:04
+"${timestamp:datetimeutctz}" - datetime in date and time format utc timezone: 2006-01-02T15:04:05Z07:00
+
+"${timestamp:datetime-1hr}" subtract 1 hour from current datetime, return datetime
+"${timestamp:datetime+60min}" add 60 minutes to current datetime, return datetime
+
+* ${timestamp:[ms|ns|s|date|datetime|datetimetz|dateutc|datetimeutc|datetimeutctz][+|-][Number][ms|milli|millisecond|ns|nano|nanosecond|s|sec|second|m|min|minute|h|hr|hour]}
+
 ```
 Supports:
 * "ms" - milliseconds
 * "s" - seconds
 * "ns" - nanoseconds
+* "date" - current date
+* "datetime" - current datetime
+* "datetimetz" - current datetime with timezone
+* "dateutc" - current utc date
+* "datetimeutc" - current utc datetime
+* "datetimeutctz" - current utc datetime with timezone
+
 
 #### split_objects
 
