@@ -48,7 +48,7 @@ apis:
         run: "info\r\n"
         split_by: ":"
 ```
-
+---
 #### V1 Flex Auto Container Discovery
 - Requires access to /var/run/docker.sock (same as the New Relic Infrastructure Agent, so it is convenient to bake flex into the newrelic/infrastructure image)
 - Add a label or annotation that contains the keyword - "flexDiscovery"
