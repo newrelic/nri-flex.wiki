@@ -1,8 +1,5 @@
 ### Flex Auto Container Discovery 
 - Flex has the capability to auto discovery containers in your surrounding environment, and dynamically monitor them regardless of changing IP addresses and ports
-- See flexContainerDiscovery/ for examples
-
-Also note as an alternative in a Kubernetes environment, service environment variables are passed to every container, so your flex container will have access. Therefore you could even simply use environment variable substitution in a normal config file without using this container discovery feature. Environment variables can be passed into config files by simply using a double dollar sign eg. $$MY_ENVIRONMENT_VAR
 
 #### Configuration
 ```
@@ -13,7 +10,6 @@ Also note as an alternative in a Kubernetes environment, service environment var
   -docker_api_version string
         Force Docker client API version
 ```
-
 
 ### V2 Container Discovery
 - V2 simplifies discovery by allowing everything to be defined by your Flex configuration file
@@ -49,7 +45,10 @@ apis:
         split_by: ":"
 ```
 ---
-#### V1 Flex Auto Container Discovery
+### V1 Flex Auto Container Discovery
+
+Also note as an alternative in a Kubernetes environment, service environment variables are passed to every container, so your flex container will have access. Therefore you could even simply use environment variable substitution in a normal config file without using this container discovery feature. Environment variables can be passed into config files by simply using a double dollar sign eg. $$MY_ENVIRONMENT_VAR
+
 - Requires access to /var/run/docker.sock (same as the New Relic Infrastructure Agent, so it is convenient to bake flex into the newrelic/infrastructure image)
 - Add a label or annotation that contains the keyword - "flexDiscovery"
 - For Kubernetes add it as an environment variable
