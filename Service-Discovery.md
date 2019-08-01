@@ -35,7 +35,7 @@ apis:
 
 Flex by default will look for containers with the name that contains "redis", the name is taken from the text after "cd-".
 To override this or further configure how you would like to target containers consider the below example.
-### the below are all optional parameters
+`the below are all optional parameters`
 ```
 name: redis
 container_discovery:
