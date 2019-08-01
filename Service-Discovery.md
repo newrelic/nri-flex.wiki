@@ -11,6 +11,8 @@
         Force Docker client API version
 ```
 
+[V2 Container Discovery](#V2 Container Discovery)
+
 ### V2 Container Discovery
 - V2 simplifies discovery by allowing everything to be defined by your Flex configuration file
 - You are able to place config files within your standard flexConfigs folder, the container_discovery flag still needs to be enabled to true.
