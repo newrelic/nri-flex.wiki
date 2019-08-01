@@ -1,5 +1,6 @@
 ### Flex Auto Container Discovery 
 - Flex has the capability to auto discovery containers in your surrounding environment, and dynamically monitor them regardless of changing IP addresses and ports
+- Requires access to /var/run/docker.sock (same as the New Relic Infrastructure Agent, so it is convenient to bake Flex into the newrelic/infrastructure image or your k8s daemon set)
 
 #### Configuration
 ```
@@ -11,14 +12,15 @@
         Force Docker client API version
 ```
 
-[V2 Container Discovery](#V2 Container Discovery)
+[V2 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V2-Container-Discovery)
+[V1 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V1-Container-Discovery)
 
 ### V2 Container Discovery
 - V2 simplifies discovery by allowing everything to be defined by your Flex configuration file
 - You are able to place config files within your standard flexConfigs folder, the container_discovery flag still needs to be enabled to true.
 - These configs are prefixed with "cd-" eg. "flexConfigs/`cd-redis.yml`"
 
-Example, consider container_discovery is enabled and a yaml file called cd-redis.yml is placed within your flexConfigs folder.
+Example, consider container_discovery is enabled and a yml file called cd-redis.yml is placed within your flexConfigs folder.
 ```
 name: redis
 apis: 
@@ -47,11 +49,10 @@ apis:
         split_by: ":"
 ```
 ---
-### V1 Flex Auto Container Discovery
+### V1 Container Discovery
 
 Also note as an alternative in a Kubernetes environment, service environment variables are passed to every container, so your flex container will have access. Therefore you could even simply use environment variable substitution in a normal config file without using this container discovery feature. Environment variables can be passed into config files by simply using a double dollar sign eg. $$MY_ENVIRONMENT_VAR
 
-- Requires access to /var/run/docker.sock (same as the New Relic Infrastructure Agent, so it is convenient to bake flex into the newrelic/infrastructure image)
 - Add a label or annotation that contains the keyword - "flexDiscovery"
 - For Kubernetes add it as an environment variable
 - To that same label or annotation add a flex discovery configuration eg. "t=redis,c=redis,tt=img,tm=contains"
