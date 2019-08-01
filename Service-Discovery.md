@@ -12,8 +12,8 @@
         Force Docker client API version
 ```
 
-[V2 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V2-Container-Discovery)
-[V1 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V1-Container-Discovery)
+- [V2 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V2-Container-Discovery)
+- [V1 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V1-Container-Discovery)
 
 ### V2 Container Discovery
 - V2 simplifies discovery by allowing everything to be defined by your Flex configuration file
