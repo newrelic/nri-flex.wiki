@@ -14,7 +14,42 @@ Also note as an alternative in a Kubernetes environment, service environment var
         Force Docker client API version
 ```
 
-#### Flex Auto Container Discovery
+
+### V2 Container Discovery
+- V2 simplifies discovery by allowing everything to be defined by your Flex configuration file
+- You are able to place config files within your standard flexConfigs folder, the container_discovery flag still needs to be enabled to true.
+- These configs are prefixed with "cd-" eg. "flexConfigs/`cd-redis.yml`"
+
+Example, consider container_discovery is enabled and a yaml file called cd-redis.yml is placed within your flexConfigs folder.
+```
+name: redis
+apis: 
+  - name: redis
+    commands: 
+      - dial: ${auto:host}:${auto:port}
+        run: "info\r\n"
+        split_by: ":"
+```
+
+Flex by default will look for containers with the name that contains "redis".
+To override this or further configure how you would like to target containers consider the below example.
+
+```
+name: redis
+container_discovery:
+  mode: contains # default: contains, other options: prefix, suffix, contains, regex
+  type: container # default: container, other options: image
+  target: redis # default: text after the "cd-" in the config file name
+  ip_mode: private # default: automatically set, other options: public, private
+apis: 
+  - name: redis
+    commands: 
+      - dial: ${auto:host}:${auto:port}
+        run: "info\r\n"
+        split_by: ":"
+```
+
+#### V1 Flex Auto Container Discovery
 - Requires access to /var/run/docker.sock (same as the New Relic Infrastructure Agent, so it is convenient to bake flex into the newrelic/infrastructure image)
 - Add a label or annotation that contains the keyword - "flexDiscovery"
 - For Kubernetes add it as an environment variable
