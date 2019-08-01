@@ -13,8 +13,8 @@
 ```
 
 ### Versions
-- [V2 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V2-Container-Discovery)
-- [V1 Container Discovery](https://github.com/newrelic/nri-flex/wiki#V1-Container-Discovery)
+- [V2 Container Discovery](https://github.com/newrelic/nri-flex/wiki/Service-Discovery#V2-Container-Discovery)
+- [V1 Container Discovery](https://github.com/newrelic/nri-flex/wiki/Service-Discovery#V1-Container-Discovery)
 ---
 
 ### V2 Container Discovery
