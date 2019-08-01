@@ -22,7 +22,7 @@
 - You are able to place config files within your standard flexConfigs folder, the container_discovery flag still needs to be enabled to true.
 - These configs are prefixed with "cd-" eg. "flexConfigs/`cd-redis.yml`"
 
-Example, consider container_discovery is enabled and a yml file called cd-redis.yml is placed within your flexConfigs folder.
+Example: consider `container_discovery` is enabled and a yml file called cd-redis.yml is placed within your flexConfigs folder.
 ```
 name: redis
 apis: 
@@ -33,15 +33,15 @@ apis:
         split_by: ":"
 ```
 
-Flex by default will look for containers with the name that contains "redis".
+Flex by default will look for containers with the name that contains "redis", the name is taken from the text after "cd-".
 To override this or further configure how you would like to target containers consider the below example.
-
+### the below are all optional parameters
 ```
 name: redis
 container_discovery:
   mode: contains # default: contains, other options: prefix, suffix, contains, regex
   type: container # default: container, other options: image
-  target: redis # default: text after the "cd-" in the config file name
+  target: some-other-container-name # default: text after the "cd-" in the config file name
   ip_mode: private # default: automatically set, other options: public, private
 apis: 
   - name: redis
