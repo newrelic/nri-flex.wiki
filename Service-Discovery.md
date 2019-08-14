@@ -21,14 +21,16 @@
 - V2 simplifies discovery by allowing everything to be defined by your Flex configuration file
 - You are able to place config files within your standard flexConfigs folder, the container_discovery flag still needs to be enabled to true.
 - These configs are prefixed with "cd-" eg. "flexConfigs/`cd-redis.yml`"
+- Use ${auto:ip}, ${auto:host} and ${auto:port} as your substitution flags, see below example.
 
 Example: consider `container_discovery` is enabled and a yml file called cd-redis.yml is placed within your flexConfigs folder.
 ```
 name: redis
 apis: 
   - name: redis
+    entity: ${auto:ip}
     commands: 
-      - dial: ${auto:host}:${auto:port}
+      - dial: ${auto:ip}:${auto:port}
         run: "info\r\n"
         split_by: ":"
 ```
@@ -45,8 +47,9 @@ container_discovery:
   ip_mode: private # default: automatically set, other options: public, private
 apis: 
   - name: redis
+    entity: ${auto:ip}
     commands: 
-      - dial: ${auto:host}:${auto:port}
+      - dial: ${auto:ip}:${auto:port}
         run: "info\r\n"
         split_by: ":"
 ```
