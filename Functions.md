@@ -341,7 +341,7 @@ apis:
 
 Setting rates and deltas can be performed by the metric_parser. 
 
-By default it expects an exact match to avoid any conflicts, however if the "mode" attribute can be set below to automatically match many keys, "mode" options include "regex", "suffix", "prefix" & "contains".
+By default it expects an exact match to avoid any conflicts, however the "mode" attribute can be set as shown below to automatically match many keys. The "mode" option supports "regex", "suffix", "prefix" & "contains" for matching.
 
 Flex will automatically attempt to set a namespace as required for your attributes, else you can namespace based on existing attributes or a custom attributes.
 
