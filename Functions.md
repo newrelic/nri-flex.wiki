@@ -341,7 +341,7 @@ apis:
 
 Setting rates and deltas can be performed by the metric_parser. 
 
-By default it expects an exact match to avoid any conflicts, however if auto_set is set to true, matching is performed using regex. (may change to default to regex)
+By default it expects an exact match to avoid any conflicts, however if the "mode" attribute can be set below to automatically match many keys, "mode" options include "regex", "suffix", "prefix" & "contains".
 
 Flex will automatically attempt to set a namespace as required for your attributes, else you can namespace based on existing attributes or a custom attributes.
 
@@ -376,7 +376,8 @@ apis:
         existing_attr:
           - redisVersion
           - tcpPort
-      auto_set: true ### switches metric parser to use regex rather then direct match
+      # mode: regex ### switches metric parser to use a defined mode rather then exact match, options include "regex" ,"suffix", "prefix" & "contains"
+
 ```
 
 #### value_parser
