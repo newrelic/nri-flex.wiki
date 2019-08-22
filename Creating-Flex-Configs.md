@@ -15,7 +15,7 @@ Viewing the internal/load/load.go file, can be a useful reference to some, to se
 
 ### Further Configuration
 
-#### [Available functions to manipulate and tidy up your output](https://github.com/newrelic/nri-flex/wiki/Functions)
+#### [Functions available for things like pagination, manipulating the output, secret mgmt etc.](https://github.com/newrelic/nri-flex/wiki/Functions)
 #### [Metric Parser for Rate & Delta Support](https://github.com/newrelic/nri-flex/wiki/Functions#metric_parser)
 #### [Global Config](#global-config-that-is-passed-down)
 #### [Setting Custom Attributes](#custom-attributes)
