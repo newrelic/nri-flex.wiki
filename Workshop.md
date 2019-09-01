@@ -11,9 +11,9 @@
 
 # Lab Content
 
-- [Setup and Prerequisites](Workshop-SetupAndPrerequisites.md)
-- [Typical OHI file/directory structure](ohi-layout.md)
-- [Lab 0: Installing Flex](Workshop-Lab0-Installing-Flex.md)
-- [Lab 1: Flex OHI Config Options](Workshop-Lab1-Configuration.md)
-- [Lab 2: Adding Flex Config(s)](Workshop-Lab2-Adding-Flex-Configs.md)
-- [Lab 3: Understanding What Flex Is Doing](Workshop-Lab3-Understanding-What-Flex-Is-Doing.md)
+- [Setup and Prerequisites](https://github.com/newrelic/nri-flex/wiki/Workshop-SetupAndPrerequisites)
+- [Typical OHI file/directory structure](https://github.com/newrelic/nri-flex/wiki/ohi-layout)
+- [Lab 0: Installing Flex](https://github.com/newrelic/nri-flex/wiki/Workshop-Lab0-Installing-Flex)
+- [Lab 1: Flex OHI Config Options](https://github.com/newrelic/nri-flex/wiki/Workshop-Lab1-Configuration)
+- [Lab 2: Adding Flex Config(s)](https://github.com/newrelic/nri-flex/wiki/Workshop-Lab2-Adding-Flex-Configs)
+- [Lab 3: Understanding What Flex Is Doing](https://github.com/newrelic/nri-flex/wiki/Workshop-Lab3-Understanding-What-Flex-Is-Doing)
