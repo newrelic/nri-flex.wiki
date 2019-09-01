@@ -11,9 +11,9 @@
 
 # Lab Content
 
-- [Setup and Prerequisites](z-SetupAndPrerequisites.md)
-- [Typical OHI file/directory structure](z-ohi-layout.md)
-- [Lab 0: Installing Flex](z-Lab0-Installing-Flex.md)
-- [Lab 1: Flex OHI Config Options](z-Lab1-Configuration.md)
-- [Lab 2: Adding Flex Config(s)](z-Lab2-Adding-Flex-Configs.md)
-- [Lab 3: Understanding What Flex Is Doing](z-Lab3-Understanding-What-Flex-Is-Doing.md)
+- [Setup and Prerequisites](Workshop-SetupAndPrerequisites.md)
+- [Typical OHI file/directory structure](ohi-layout.md)
+- [Lab 0: Installing Flex](Workshop-Lab0-Installing-Flex.md)
+- [Lab 1: Flex OHI Config Options](Workshop-Lab1-Configuration.md)
+- [Lab 2: Adding Flex Config(s)](Workshop-Lab2-Adding-Flex-Configs.md)
+- [Lab 3: Understanding What Flex Is Doing](Workshop-Lab3-Understanding-What-Flex-Is-Doing.md)
