@@ -1,5 +1,9 @@
 ## Setup and Prerequisites
 
+## Web Server for Chrome
+* Install [Web Server for Chrome](https://chrome.google.com/webstore/detail/web-server-for-chrome/ofhbbkphhbklhfoeikjpcbhemlocgigb?hl=en)
+* This is useful for testing sample payloads to see how to process data locally before deploying.
+
 ## AWS Setup
 * Log in to the AWS Console and Launch Instance
 * Select "Amazon Linux 2 AMI (HVM), SSD Volume Type" (current version as of writing ami-04481c741a0311bbb)
