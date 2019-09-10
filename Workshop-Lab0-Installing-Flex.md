@@ -1,6 +1,7 @@
 ## Lab 0 - Installing Flex
 
 If you've followed the prereqs, and have a linux instance with the infrastructure Agent installed with some services to test against, you're ready to roll.
+* Download the darwin(mac) release for local testing can also be quite helpful.
 
 ### Installation 
 * Flex provides a one liner install for Linux.
