@@ -38,7 +38,6 @@ https://infrastructure.newrelic.com/accounts/YOUR_ACCOUNT_ID/install
 ### install redis & netcat
 sudo amazon-linux-extras install redis4.0 -y
 sudo systemctl start redis
-sudo yum install nc -y
 ```
 
 ```
