@@ -36,8 +36,3 @@ sudo ./nri-flex -verbose -pretty
 ```
 
 Note if you have added any additional parameters in your `nri-flex-config.yml` you will need to pass them through the command line as well to simulate the correct behaviour.
-
-Output:
-```
-
-```
