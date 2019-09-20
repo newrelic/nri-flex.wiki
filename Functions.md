@@ -27,6 +27,7 @@ The below functions are available under each defined api:
 * [lookup_file](#lookup_file) Supply a json file containing an array of objects, to dynamically substitute into config(s)
 * [pagination](#pagination) Handle Pagination for HTTP URLs
 * [inherit_attributes](#inherit_attributes) Inherits attributes from parent of payload
+* [add_attribute](#add_attribute) Construct new attributes based on data from current sample
 
 ```
 ---
@@ -686,4 +687,25 @@ apis:
       - value>timeseries
     lazy_flatten:
       - timeseries
+```
+
+#### add_attribute
+
+Under add_attribute, we create a `linkToIncident` variable which will use the value from an existing key that is available in the current payload. The attribute that would be seen in this sample returned would be `"links.incident_id"` and it is dynamically populated into the placeholder `${links.incident_id}`.
+
+```
+  - name: allAlerts
+    event_type: alertSample
+    url: ${var:alert_API_URL}&start_date=${timestamp:datetimeutc-8hr}
+    headers:
+      X-Api-Key: ${lf:rest_API_key}
+      Content-Type: application/json
+    start_key:
+      - violations
+    store_lookups:
+      storeInc: links.incident_id
+    value_parser:
+      links.incident_id: "[0-9]+"
+    add_attribute:
+      linkToIncident: https://alerts.newrelic.com/accounts/12345/incidents/${links.incident_id}/violations
 ```
