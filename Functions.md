@@ -26,6 +26,7 @@ The below functions are available under each defined api:
 * [split_objects](#split_objects) Split an object that has nested objects
 * [lookup_file](#lookup_file) Supply a json file containing an array of objects, to dynamically substitute into config(s)
 * [pagination](#pagination) Handle Pagination for HTTP URLs
+* [inherit_attributes](#inherit_attributes) Inherits attributes from parent of payload
 
 ```
 ---
@@ -669,4 +670,20 @@ apis:
       # next_link_key: nextLink ### look for specified key to navigate to next 
       ############################# you will need to also set a ?flex=${page} query parameter for tracking eg. https://reqres.in/api/users?flex=${page}
       payload_key: data ### select a key in the payload to check if there is still content being returned
+```
+
+#### pagination
+When you process a payload which is further nested, you may want to inherit the attributes above it as well. 
+Note: currently only supported when start_key is used.
+```
+---
+name: example
+apis: 
+  - event_type: exampleAbc
+    url: http://127.0.0.1:8887/azure-insights-vm.json
+    inherit_attributes: true
+    start_key:
+      - value>timeseries
+    lazy_flatten:
+      - timeseries
 ```
