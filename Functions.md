@@ -673,7 +673,7 @@ apis:
       payload_key: data ### select a key in the payload to check if there is still content being returned
 ```
 
-#### pagination
+#### inherit_attributes
 When you process a payload which is further nested, you may want to inherit the attributes above it as well. 
 Note: currently only supported when start_key is used.
 ```
