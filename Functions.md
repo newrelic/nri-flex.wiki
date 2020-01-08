@@ -28,6 +28,7 @@ The below functions are available under each defined api:
 * [pagination](#pagination) Handle Pagination for HTTP URLs
 * [inherit_attributes](#inherit_attributes) Inherits attributes from parent of payload
 * [add_attribute](#add_attribute) Construct new attributes based on data from current sample
+* [ignore_output](#ignore_output) Completely ignore the output of a sample
 
 ```
 ---
@@ -708,4 +709,26 @@ Under add_attribute, we create a `linkToIncident` variable which will use the va
       links.incident_id: "[0-9]+"
     add_attribute:
       linkToIncident: https://alerts.newrelic.com/accounts/12345/incidents/${links.incident_id}/violations
+```
+
+#### ignore_output
+
+Supply ignore_output: true to an api, to completed ignore its output, this is useful when creating lookups.
+
+```
+---
+name: myFlexConfig
+apis:
+  - event_type: getConsumers
+    url: http://127.0.0.1:8887/consumers.json
+    store_lookups:
+      consumers: consumers
+    ignore_output: true
+  - event_type: getClusters
+    url: http://127.0.0.1:8887/clusters.json
+    store_lookups:
+      clusters: clusters
+    ignore_output: true
+  - event_type: SomeEvent
+    url: http://127.0.0.1:8887/${lookup:consumers}/${lookup:clusters}.json
 ```
