@@ -92,15 +92,15 @@ apis:
 
 ### HTTP
 
-Simple example, we can easily set multiple urls, or endpoints, and use the global setting to set the base url. Alternatively you could just have full urls defined for each.
+A simple example, we can easily set multiple URLs, or endpoints, and use the global setting to set the base URL. Alternatively, you could just have full URLs defined for each.
 Supports GET, POST & PUT methods.
 
 ```
 ---
 name: httpExample
-global: ### can set global parameters or nested beneath each API set under apis, nested will override the global setting for that api endpoint, 
+global: ### can set global parameters or nested beneath each API set under APIs, nested will override the global setting for that API endpoint, 
         ### useful for different auth mechanisms per endpoint
-    base_url: https://jsonplaceholder.typicode.com/ ### if used, the URLs built under apis will be, base_url (from global) + url (from API)
+    base_url: https://jsonplaceholder.typicode.com/ ### if used, the URLs built under APIs will be, base_url (from global) + url (from API)
     headers:                       
       myHeader: myValue
     user: hi
@@ -149,10 +149,10 @@ TLS Config
 ```
 ---
 name: httpExample
-global: ### can set global parameters or nested beneath each API set under apis, nested will override the global setting for that api endpoint, 
+global: ### can set global parameters or nested beneath each API set under APIs, nested will override the global setting for that api endpoint, 
         ### useful for different auth mechanisms per endpoint
-    base_url: https://jsonplaceholder.typicode.com/ ### if used, the URLs built under apis will be, base_url (from global) + url (from API)
-    tls_config: # all subsequent calls will inherit this unless overriden
+    base_url: https://jsonplaceholder.typicode.com/ ### if used, the URLs built under APIs will be, base_url (from global) + url (from API)
+    tls_config: # all subsequent calls will inherit this unless overridden
       insecure_skip_verify: true 
       # ca: "/path/to/ca/file.crt"
       # min_version: 0
@@ -181,7 +181,7 @@ Flex has several database drivers available, to help you run any arbitrary/custo
 * https://github.com/go-sql-driver/mysql   //mysql
 * https://github.com/lib/pq                //postgres
 
-The below example show us being able to run multiple queries against one database. 
+The below example shows us being able to run multiple queries against one database. 
 But also being able to define another database to send queries too. 
 It is perfectly fine to use multiple database types in a single config file if you wish to do so.
 
@@ -214,6 +214,25 @@ apis:
 
 - Flex is able to utilise [nrjmx](https://github.com/newrelic/nrjmx) to run any JMX queries you need.
 - A copy of the nrjmx jar file is kept [here](https://github.com/newrelic/nri-flex/tree/master/nrjmx)
+
+#### Install JMX On Linux
+
+Below are the steps to install the nrjmx file and .jar manually to enable support for JMX. It is important to substitute the `{desired version}` below with the version of `nri-flex` you want to use.
+
+##### Steps
+1. Download the package manually
+   * Find the [release](https://github.com/newrelic/nri-flex/releases) needed
+   * `curl -L https://github.com/newrelic/nri-flex/releases/download/{desired version}/nri-flex-linux-{desired version}.tar.gz -o nri-flex-linux-{desired version}.tar.gz`
+2. Extract the compressed file
+   * `tar -xvf nri-flex-linux-{desired version}.tar.gz`
+3. Use the extracted directory as the working directory
+   * `cd nri-flex-linux-{desired version}`
+4. Edit the `install_linux.sh` script in the extracted directory, uncomment out the nrjmx copy line, save the file
+5. Run the install with privileges, typically `sudo`, to create files in `/var/db/newrelic-infra`
+6. (optional) Copy over a JMX configuration to begin monitoring
+   * In the `nri-flex-linux-{desired version}/examples/flexConfigs/` folder there are different JMX examples which can be used as a reference
+   * After copying an example config to `/var/db/newrelic-infra/custom-integrations/flexConfigs/`, edit the file according to your monitoring needs and save the file
+   * Restart the infrastructure agent, `sudo systemctl restart newrelic-infra`
 
 #### JMX options available are:
 ```
