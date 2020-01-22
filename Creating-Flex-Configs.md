@@ -227,9 +227,8 @@ Below are the steps to install the nrjmx file and .jar manually to enable suppor
    * `tar -xvf nri-flex-linux-{desired version}.tar.gz`
 3. Use the extracted directory as the working directory
    * `cd nri-flex-linux-{desired version}`
-4. Edit the `install_linux.sh` script in the extracted directory, uncomment out the nrjmx copy line, save the file
-5. Run the install with privileges, typically `sudo`, to create files in `/var/db/newrelic-infra`
-6. (optional) Copy over a JMX configuration to begin monitoring
+4. Run `install_linux.sh --jmx` with privileges, typically `sudo`, to create files in `/var/db/newrelic-infra`
+5. (optional) Copy over a JMX configuration to begin monitoring
    * In the `nri-flex-linux-{desired version}/examples/flexConfigs/` folder there are different JMX examples which can be used as a reference
    * After copying an example config to `/var/db/newrelic-infra/custom-integrations/flexConfigs/`, edit the file according to your monitoring needs and save the file
    * Restart the infrastructure agent, `sudo systemctl restart newrelic-infra`
