@@ -30,7 +30,7 @@ The below functions are available under each defined api:
 * [add_attribute](#add_attribute) Construct new attributes based on data from current sample
 * [ignore_output](#ignore_output) Completely ignore the output of a sample
 
-```
+```yaml
 ---
 name: myFlexIntegration
 apis: 
@@ -44,7 +44,7 @@ apis:
 Can be used to process data from a different point in your payload.
 
 eg. 
-```
+```yaml
 you could start processing the below payload from leaderInfo
 start_key:
  - leaderInfo
@@ -75,7 +75,7 @@ start_key:
 
 Allows you to reuse the output from a previously run command or http response by the name or url used.
 
-```
+```yaml
 name: elasticsearchFlex
 global:
     base_url: http://localhost:9200/
@@ -99,7 +99,7 @@ apis:
 ```
 
 With commands
-```
+```yaml
 ---
 name: commandCache
 apis: 
@@ -113,7 +113,7 @@ apis:
 
 From URL output, to commands
 
-```
+```yaml
 ### see the full example in the repo: examples/flexConfigs/nginx-opensource-stub-example.yml
 
 name: nginxFlex
@@ -132,7 +132,7 @@ apis:
 
 You can have a situation, where a previous API call made, may have attributes you would like to use in a subsequent call elsewhere. Flex allows you to store these attributes, and use them in a subsequent call or command.
 
-```
+```yaml
 - event_type: rabbitVHostSample
     url: api/vhosts
     snake_to_camel: true
@@ -146,7 +146,7 @@ You can have a situation, where a previous API call made, may have attributes yo
 
 Strip keys can remove entire keys and objects from processing.
 
-```
+```yaml
 Remove the entire "incidents" object
 
 apis: 
@@ -247,8 +247,8 @@ apis:
 
 Uses regex to find keys to replace. 
 
-```
-replace the "os" key in the payload, to "operatingSystem"
+```yaml
+# replace the "os" key in the payload, to "operatingSystem"
 apis: 
   - name: redis
     commands: 
@@ -262,7 +262,7 @@ apis:
 
 Using regex to find a key, if found rename to have a different sample name. As below eg. if "db" key is found, rename to redisDbSample, if "cmd" is found, rename to redisCmdSample.
 
-```
+```yaml
 ---
 name: redis
 apis: 
@@ -282,7 +282,7 @@ eg. you could rename "superhero" to "hero" by
  - renaming, super to nothing "" , or 
  - rename superhero to "hero"
 
-```
+```yaml
 example:
   - event_type: elasticsearchNodeSample
     url: _nodes/stats
@@ -296,7 +296,7 @@ example:
 
 Uses regex to remove any key(s) (attributes) from your data.
 
-```
+```yaml
 apis: 
   - name: redis
     commands: 
@@ -310,7 +310,7 @@ apis:
 
 Delete all other keys, and keep only the ones you define using regex.
 
-```
+```yaml
 apis: 
   - name: tomcatThreads
     event_type: tomcatThreadSample
@@ -327,7 +327,7 @@ apis:
 Splits nested values out from one line 
 eg. db0:keys=1,expires=0,avg_ttl=0
 to db0.keys = 1, db0.expires = 0, db0.avg_ttl = 0
-```
+```yaml
 apis: 
   - name: redis
     commands: 
@@ -352,7 +352,7 @@ Flex will automatically attempt to set a namespace as required for your attribut
 eg. see metric_parser options further below
 set either RATE or DELTA
 
-```
+```yaml
 name: redisFlex
 apis: 
   - name: redis
@@ -388,7 +388,7 @@ apis:
 Find keys using regex, and again use regex to pluck the first found value out
 
 eg. find "time" and pluck the first found integer out.
-```
+```yaml
 name: squidFlex
 apis: 
   - name: squidMgrUtilization
@@ -406,7 +406,7 @@ eg. Transform the value of a key, called "key" where the value is "world" to "he
 
 key: world -> key: hello-world
 
-```
+```yaml
 ---
 name: dummy
 apis: 
@@ -420,7 +420,7 @@ apis:
 #### pluck_numbers
 Any values that contain numbers, are automatically plucked out. If no number found, the value is left as is.
 
-```
+```yaml
 name: squidFlex
 apis: 
   - name: squidMgrUtilization
@@ -436,7 +436,7 @@ apis:
 #### store_variables
 Store variables from any execution point, and reuse in any subsequent url, command, query etc.
 
-```
+```yaml
 ---
 name: dummyFlex
 apis: 
@@ -452,7 +452,7 @@ apis:
 Perform math operations with or without current data set.
 [See full example here](https://github.com/newrelic/nri-flex/blob/master/examples/flexConfigs/ping-url.yml)
 
-```
+```yaml
 name: nginxFlex
 apis:
   - name: nginxStub
@@ -503,7 +503,7 @@ Supports:
 
 Split an object that has nested objects.
 eg. You receive a payload that looks like below
-```
+```json
 {
     "hg.nginx.org": {
         "processing": 0,
@@ -539,7 +539,7 @@ eg. You receive a payload that looks like below
 ```
 The following config can split these neatly for you.
 
-```
+```yaml
 name: splitObjectExample
 apis:
   - event_type: NginxEndpointSample
@@ -549,7 +549,7 @@ apis:
 
 Output:
 
-```
+```json
 {
   "name": "com.newrelic.nri-flex",
   "protocol_version": "2",
@@ -614,7 +614,7 @@ This will generate a separate config file dynamically for each object within the
 eg. ${lf:addr} expects there to be an "addr" attribute in the object
 
 config example:
-```
+```yaml
 name: portTestWithLookup
 lookup_file: testLookup.json ### location of lookup file
 apis: 
@@ -628,7 +628,7 @@ apis:
 ```
 
 testLookup.json could be for eg.
-```
+```json
  [
      {
          "name":"google.com",
@@ -652,7 +652,7 @@ testLookup.json could be for eg.
 
 See below inline comments on how to use pagination.
 
-```
+```yaml
 ---
 name: paginationTest
 apis:
@@ -677,7 +677,7 @@ apis:
 #### inherit_attributes
 When you process a payload which is further nested, you may want to inherit the attributes above it as well. 
 Note: currently only supported when start_key is used.
-```
+```yaml
 ---
 name: example
 apis: 
@@ -694,7 +694,7 @@ apis:
 
 Under add_attribute, we create a `linkToIncident` variable which will use the value from an existing key that is available in the current payload. The attribute that would be seen in this sample returned would be `"links.incident_id"` and it is dynamically populated into the placeholder `${links.incident_id}`.
 
-```
+```yaml
   - name: allAlerts
     event_type: alertSample
     url: ${var:alert_API_URL}&start_date=${timestamp:datetimeutc-8hr}
@@ -715,7 +715,7 @@ Under add_attribute, we create a `linkToIncident` variable which will use the va
 
 Supply ignore_output: true to an api, to completed ignore its output, this is useful when creating lookups.
 
-```
+```yaml
 ---
 name: myFlexConfig
 apis:
