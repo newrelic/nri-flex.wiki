@@ -5,7 +5,7 @@ Flex Secret Management supports:
 * AWS KMS
 
 #### AWS KMS
-```
+```yaml
 ### kms secret example
 ---
 name: awskmsExample
@@ -46,7 +46,7 @@ apis:
 ```
 
 #### Vault
-```
+```yaml
 ### Hashicorp Vault Secret Example
 ---
 name: vaultExample
