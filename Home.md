@@ -1,3 +1,1 @@
-Welcome to the nri-flex wiki!
-
-Find what you need in the side menu ->
+[../docs/wiki/README.md](The wiki has been moved to)
