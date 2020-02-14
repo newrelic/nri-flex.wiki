@@ -1,1 +1,1 @@
-[../docs/wiki/README.md](The wiki has been moved to)
+[This wiki has been moved](http://github.com/newrelic/nri-flex/docs/wiki/README.md)
