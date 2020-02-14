@@ -1,3 +1,5 @@
+**Disclaimer**: this function is bundled in Alpha status. That means that it is not yet supported by New Relic.
+
 To dynamically sync integrations with github several methods are available.
 
 - CLI Flags
